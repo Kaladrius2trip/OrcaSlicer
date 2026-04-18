@@ -116,7 +116,7 @@ void ConnectPrinterDialog::init_bitmap()
         // traverse the guide text
         {
             // traverse the guide text
-            if (m_obj->printer_type == "O1D")
+            if (m_obj->is_series_o())
             {
                 m_staticText_hints->SetLabel(_L("You can find it in \"Setting > Setting > LAN only > Access Code\"\non the printer, as shown in the figure:"));
             }

@@ -426,7 +426,7 @@ void MultiMachinePickPage::refresh_user_device()
 
     for (auto it = user_machine.begin(); it != user_machine.end(); ++it) {
         if (it->second->GetExtderSystem()->GetTotalExtderCount() > 1) { continue; }
-        if (it->second->printer_type == "O1D") { continue;} /*maybe total_extder_count is not valid, hard codes here. to be moved to printers json*/
+        if (it->second->is_series_o()) { continue;} /*series_o (H2D/H2C/...) use dual extruders; total_extder_count push may be stale*/
 
         DevicePickItem* di = new DevicePickItem(scroll_macine_list, it->second);
 
