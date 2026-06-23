@@ -7638,16 +7638,18 @@ std::string GCode::_extrude(const ExtrusionPath &path, std::string description, 
                     if (path.z_contoured) {
                         // ZAA: Z anti-aliased extrusion with variable Z per point
                         Vec2d dest2d = this->point_to_gcode(line.b.to_point());
-                        coordf_t z_diff = unscale_(line.b.z());
+                        const coordf_t z_diff_end   = unscale_(line.b.z());
+                        const coordf_t z_diff_start = unscale_(line.a.z());
+                        const coordf_t z_diff_avg   = 0.5 * (z_diff_start + z_diff_end);
 
                         double extrusion_ratio = 1;
                         if (path.role() != erIroning) {
-                            extrusion_ratio = (path.height + z_diff) / path.height;
+                            extrusion_ratio = (path.height + z_diff_avg) / path.height;
                         }
 
                         double e = dE * extrusion_ratio;
 
-                        double z = m_nominal_z + z_diff;
+                        double z = m_nominal_z + z_diff_end;
                         if (z < 0.1) {
                             throw RuntimeError("GCode: very low z");
                         }
@@ -7845,16 +7847,18 @@ std::string GCode::_extrude(const ExtrusionPath &path, std::string description, 
             }
             if (path.z_contoured) {
                 Vec2d    dest2d = p.head<2>();
-                coordf_t z_diff = unscale_(processed_point.p.z());
+                const coordf_t z_diff_end   = unscale_(processed_point.p.z());
+                const coordf_t z_diff_start = unscale_(pre_processed_point.p.z());
+                const coordf_t z_diff_avg   = 0.5 * (z_diff_start + z_diff_end);
 
                 double extrusion_ratio = 1;
                 if (path.role() != erIroning) {
-                    extrusion_ratio = (path.height + z_diff) / path.height;
+                    extrusion_ratio = (path.height + z_diff_avg) / path.height;
                 }
 
                 double e = dE * extrusion_ratio;
 
-                double z = m_nominal_z + z_diff;
+                double z = m_nominal_z + z_diff_end;
                 if (z < 0.1) {
                     throw RuntimeError("GCode: very low z");
                 }
