@@ -3950,15 +3950,18 @@ void SelectMachineDialog::reset_and_sync_ams_list()
         if (use_double_extruder)
         {
 
-            if (m_filaments_map[extruder] == 1)
-            {
-                item = new MaterialItem(m_filament_left_panel, colour_rgb, _L(display_materials[extruder]));
-                m_sizer_ams_mapping_left->Add(item, 0, wxALL, FromDIP(5));
-            }
-            else if (m_filaments_map[extruder] == 2)
+            // H2C dual-extruder: default unassigned/out-of-range filament-map values to the left
+            // panel so `item` is always built (a null item previously crashed SetToolTip() below).
+            const int fmap = (extruder < (int) m_filaments_map.size()) ? m_filaments_map[extruder] : 1;
+            if (fmap == 2)
             {
                 item = new MaterialItem(m_filament_right_panel, colour_rgb, _L(display_materials[extruder]));
                 m_sizer_ams_mapping_right->Add(item, 0, wxALL, FromDIP(5));
+            }
+            else
+            {
+                item = new MaterialItem(m_filament_left_panel, colour_rgb, _L(display_materials[extruder]));
+                m_sizer_ams_mapping_left->Add(item, 0, wxALL, FromDIP(5));
             }
         }
         else
